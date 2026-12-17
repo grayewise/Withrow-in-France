@@ -1,0 +1,15 @@
+{
+  "name": "Bienvenue en France: study abroad field guide",
+  "short_name": "Bienvenue",
+  "description": "Survival French and cultural practice for the Withrow Leadership Scholars program in Paris and Bordeaux.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf6ee",
+  "theme_color": "#7a2246",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
