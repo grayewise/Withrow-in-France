@@ -28,6 +28,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .ey{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:light-dark(#22508a,#8fc0ef);margin:0 0 6px}
 svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.vpick{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600}.vpick select{font:inherit;font-weight:400;max-width:260px;padding:6px 8px;border-radius:8px;border:1.5px solid currentColor;background:transparent;color:inherit}
+.vrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 18px}
 </style>
 </head>
 <body>
@@ -155,6 +157,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .list .num{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--blue);color:#1d1a1f;font-size:14px;font-weight:700}
 .list .tt{flex:1;line-height:1.25}.list .tt b{display:block;font-weight:600}.list .tt small{color:var(--mute)}
 .list .ck{color:light-dark(#22508a,#8fc0ef);font-weight:700}
+.bgbox{background:light-dark(#f6efe3,#2b2433);border-left:5px solid var(--maroon);border-radius:8px;padding:12px 14px;margin:0 0 16px}.bgbox summary{font-weight:700;cursor:pointer;min-height:32px}.bgbox p{margin:8px 0 0;font-size:15px;line-height:1.5}
 .list .mine .num{background:var(--maroon);color:var(--bg)}
 </style>
     <div class="stage">
@@ -307,6 +310,9 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;margin-bottom:26px}
 .mcard{border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:18px;display:flex;flex-direction:column;gap:10px}
 .mcard.done{border-color:var(--ok);box-shadow:inset 0 6px 0 var(--ok)}
+.mcard .art{margin:-18px -18px 2px;border-radius:11px 11px 0 0;overflow:hidden;background:#f4e7cf}
+.msvg{display:block;width:100%;height:auto}
+.simart{max-width:620px;margin:0 0 14px;border-radius:10px;overflow:hidden;border:1.5px solid var(--line)}
 .mcard h3{font-size:24px}.mcard p{margin:0}
 .when{font-size:12px;font-weight:700;color:var(--mute)}
 .lv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -571,6 +577,7 @@ function museeSVG(){
   </svg>`;
 }
 
+const SCENEBG={"metro": ["The Paris métro opened in 1900, for the World's Fair. Some entrances still have the curly green Art Nouveau ironwork and “Métropolitain” signs designed by Hector Guimard.", "It now has 16 lines and more than 300 stations, carrying around four million trips a day. Lines are known by a number and colour, and the direction by the name of the station at the end of the line.", "Unwritten rules: let people off before you get on, keep your voice and phone calls low, fold up the little seats (strapontins) when it's crowded, and offer priority seats to people who need them.", "Crowded lines popular with visitors, like 1 and 4, attract pickpockets. Keep your phone in your hand or a zipped pocket, especially near the doors."], "boul": ["France has tens of thousands of bakeries, and many people still buy fresh bread every day: one of the most ordinary, and most loved, rituals of French life.", "Since 1998, only shops that knead, shape and bake their bread on site can call themselves a boulangerie. In 2022, the craft of the baguette was added to UNESCO's list of intangible cultural heritage.", "Bordeaux's speciality is the canelé, a small caramelised cake. A popular local story says it began in convents using egg yolks left over when winemakers used egg whites to clarify wine.", "In the southwest, a pain au chocolat is called a chocolatine, and locals feel strongly about it. Bakeries often close one day a week and on Sunday afternoons, so plan ahead."], "cafe": ["For many Parisians, the café is an extra living room: a place to read, meet friends, work or watch the street. Buying one coffee “rents” your seat for as long as you like.", "Cafés have long been meeting places for writers, artists and thinkers. Le Procope, which claims to be the oldest café in Paris, opened in 1686.", "The same drink costs less standing at the bar (au comptoir) than sitting inside (en salle) or outside (en terrasse). By law, prices must be displayed, and service is already included.", "Terrace chairs often face the street: people-watching is a pastime. Nobody will rush you or bring the bill until you ask, which is a sign of respect, not slow service."], "pharma": ["France has about 20,000 pharmacies, and the green cross is everywhere. Pharmacists study for at least six years and are trusted to advise on minor health problems.", "Many medicines are sold only in pharmacies. Since 2020, even common painkillers like paracetamol and ibuprofen are kept behind the counter, so you ask the pharmacist rather than taking them from a shelf.", "At night and on Sundays, pharmacies take turns staying open. Look for the pharmacie de garde (on-duty pharmacy) listed on the door of any closed pharmacy.", "Brand names differ from home: Tylenol's active ingredient is paracetamol in France (acetaminophen in the US), often sold as Doliprane. Know the generic names of anything you take."], "musee": ["Paris has well over 100 museums, and the Louvre is one of the most visited in the world. Many great collections once belonged to kings and the Church.", "After the 1789 Revolution, the royal collections were opened to the public: the Louvre became a public museum in 1793. The idea that art belongs to everyone is part of French national identity.", "Most museums close one day a week, usually Monday or Tuesday (the Louvre on Tuesdays, the Musée d'Orsay on Mondays), and many need a timed ticket booked online.", "Expect a bag check at the entrance and a cloakroom for big bags. Staff speak French first: a « Bonjour » at the desk changes the welcome."]};
 const SCENES={
  metro:{name:`Paris · Le métro`,city:`Odéon, Paris`,col:'var(--blue)',ic:'train',sub:`Find your line, read the signs and ride like you belong.`,title:`Le métro`,svg:metroSVG,photo:null,
   spots:[
@@ -724,6 +731,172 @@ const SMIS={
  pharma:{health:`Get advice for a sore throat and read the dosage safely.`,needs:`Explain your allergies and other medicines clearly.`,cope:`Get help even when you don't understand the question.`},
  musee:{culture:`Get in, through security and around the house rules.`,pay:`Work out what you'll pay and whether there's a discount.`,needs:`Find the cloakroom, the toilets and the lift.`,greet:`Respond politely when an attendant speaks to you.`,cope:`Understand an announcement from one key word.`}
 };
+/* Mission illustrations: flat SVG vignettes, 800x380, no external assets */
+/* Voice: recorded audio first (audio/manifest.json), then the best French voice on the device */
+const VOX=(()=>{
+const norm=t=>String(t).replace(/…/g,' ').replace(/[«»"]/g,'').replace(/\s+/g,' ').trim();
+const hash=t=>{let h=0x811c9dc5;const s=norm(t).toLowerCase();for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)};
+let rec={},player=null,pick='';
+try{pick=localStorage.getItem('fr-voice')||''}catch(e){}
+try{fetch('audio/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.files)rec=j.files}).catch(()=>{})}catch(e){}
+const frVoices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang||'')&&!/^fr[-_]CA/i.test(v.lang||'')&&!/canad|qu[ée]bec/i.test(v.name||''))}catch(e){return[]}};
+const score=v=>{const n=v.name||'';let s=0;
+  if(/natural|neural/i.test(n))s+=60;if(/online/i.test(n))s+=20;
+  if(/premium|enhanced|améliorée|amelioree|siri/i.test(n))s+=50;
+  if(/google/i.test(n))s+=35;
+  if(/^fr[-_]FR/i.test(v.lang))s+=10;
+  if(/thomas|audrey|aurélie|aurelie|marie|denise|henri|vivienne|eloise|remy|rémy/i.test(n))s+=5;
+  if(/hortense|julie|paul|compact/i.test(n))s-=15;return s};
+const best=()=>{const vs=frVoices();if(!vs.length)return null;const chosen=pick&&vs.find(v=>v.name===pick);return chosen||vs.slice().sort((a,b)=>score(b)-score(a))[0]};
+const chunks=t=>{const out=[];t.split(/(?<=[,.;:?!])\s+/).forEach(p=>{const w=p.split(' ');if(w.length<=5)out.push(p);else{const m=Math.ceil(w.length/2);out.push(w.slice(0,m).join(' '),w.slice(m).join(' '))}});return out.filter(Boolean)};
+function tts(text,slow,onFail){try{const s=speechSynthesis;s.cancel();const v=best();if(!v&&onFail)onFail('none');
+  const say=(t,r)=>{const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'fr-FR';if(v)u.voice=v;u.rate=r;u.pitch=1;s.speak(u)};
+  if(slow){chunks(text).forEach(c=>say(c,.75));say(text,.85)}else say(text,.95)}catch(e){onFail&&onFail('err')}}
+function speak(t,rate,onFail){const text=norm(t),slow=rate<1,f=rec[hash(text)];
+  try{speechSynthesis.cancel()}catch(e){}
+  if(player){player.pause();player=null}
+  if(f){const a=new Audio('audio/'+f);a.playbackRate=slow?.75:1;a.preservesPitch=true;a.webkitPreservesPitch=true;player=a;
+    a.play().catch(()=>tts(text,slow,onFail));a.onerror=()=>tts(text,slow,onFail);return}
+  tts(text,slow,onFail)}
+function picker(id){const vs=frVoices().sort((a,b)=>score(b)-score(a));const cur=best();
+  return `<label class="vpick" for="${id}">Voice <select id="${id}" data-vpick>${vs.length?vs.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}" ${cur&&v.name===cur.name?'selected':''}>${v.name.replace(/</g,'&lt;')}</option>`).join(''):'<option>No French voice found</option>'}</select></label>`}
+document.addEventListener('change',e=>{if(e.target.matches('[data-vpick]')){pick=e.target.value;try{localStorage.setItem('fr-voice',pick)}catch(x){}speak('Bonjour ! Bienvenue en France.',1)}});
+try{speechSynthesis.addEventListener('voiceschanged',()=>document.querySelectorAll('[data-vpick]').forEach(s=>{const l=s.closest('.vpick');if(l)l.outerHTML=picker(s.id)}))}catch(e){}
+return {speak,hash,norm,picker,hasRec:t=>!!rec[hash(t)],count:()=>Object.keys(rec).length,best};
+})();
+
+const MA=(()=>{
+const W=800,H=380;
+const SK=['#f1c7a5','#d6a47e','#a8704a','#7a4a2c','#e8b896'],HR=['#2b1d14','#6b3d1e','#1a1a1a','#c98b3d','#8a8a8a'];
+function face(x,y,o){const s=o.skin;let h='';
+  if(o.hair==='long')h+=`<path d="M${x-52} ${y+40} Q${x-62} ${y-50} ${x} ${y-56} Q${x+62} ${y-50} ${x+52} ${y+40} Z" fill="${o.hc}"/>`;
+  h+=`<circle cx="${x}" cy="${y}" r="46" fill="${s}"/><circle cx="${x-46}" cy="${y+4}" r="9" fill="${s}"/><circle cx="${x+46}" cy="${y+4}" r="9" fill="${s}"/>`;
+  if(o.hair==='short')h+=`<path d="M${x-47} ${y-4} Q${x-50} ${y-52} ${x} ${y-50} Q${x+50} ${y-52} ${x+47} ${y-4} Q${x+30} ${y-30} ${x} ${y-28} Q${x-30} ${y-30} ${x-47} ${y-4}Z" fill="${o.hc}"/>`;
+  if(o.hair==='bun')h+=`<circle cx="${x}" cy="${y-56}" r="18" fill="${o.hc}"/><path d="M${x-47} ${y-2} Q${x-48} ${y-50} ${x} ${y-48} Q${x+48} ${y-50} ${x+47} ${y-2} Q${x+20} ${y-34} ${x-47} ${y-2}Z" fill="${o.hc}"/>`;
+  if(o.hair==='long')h+=`<path d="M${x-47} ${y-2} Q${x-46} ${y-50} ${x} ${y-50} Q${x+46} ${y-50} ${x+47} ${y-2} Q${x+10} ${y-30} ${x-47} ${y-2}Z" fill="${o.hc}"/>`;
+  if(o.hair==='curly')h+=[[-40,-22],[-26,-40],[-6,-48],[16,-46],[34,-34],[44,-14]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="17" fill="${o.hc}"/>`).join('');
+  if(o.hat==='toque')h+=`<rect x="${x-34}" y="${y-60}" width="68" height="22" fill="#fff" stroke="#ddd"/><circle cx="${x-20}" cy="${y-72}" r="20" fill="#fff"/><circle cx="${x+4}" cy="${y-80}" r="22" fill="#fff"/><circle cx="${x+24}" cy="${y-70}" r="19" fill="#fff"/>`;
+  if(o.hat==='cap')h+=`<path d="M${x-46} ${y-14} Q${x} ${y-70} ${x+46} ${y-14}Z" fill="#1f2b45"/><rect x="${x-46}" y="${y-18}" width="92" height="9" rx="4" fill="#141d30"/><circle cx="${x}" cy="${y-36}" r="7" fill="#e2c35a"/>`;
+  const ey=y+2;h+=`<circle cx="${x-16}" cy="${ey}" r="4.5" fill="#2a1d16"/><circle cx="${x+16}" cy="${ey}" r="4.5" fill="#2a1d16"/>`;
+  if(o.glasses)h+=`<circle cx="${x-16}" cy="${ey}" r="12" fill="none" stroke="#2a2a2a" stroke-width="3"/><circle cx="${x+16}" cy="${ey}" r="12" fill="none" stroke="#2a2a2a" stroke-width="3"/><path d="M${x-4} ${ey}h8" stroke="#2a2a2a" stroke-width="3"/>`;
+  h+=o.mouth==='o'?`<ellipse cx="${x}" cy="${y+24}" rx="7" ry="9" fill="#7a3328"/>`:o.mouth==='flat'?`<path d="M${x-11} ${y+24}h22" stroke="#7a3328" stroke-width="4" stroke-linecap="round"/>`:`<path d="M${x-15} ${y+18} Q${x} ${y+32} ${x+15} ${y+18}" fill="none" stroke="#7a3328" stroke-width="4" stroke-linecap="round"/>`;
+  if(o.mous)h+=`<path d="M${x-16} ${y+16} Q${x} ${y+8} ${x+16} ${y+16}" stroke="${o.hc}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  return h}
+function arm(x1,y1,x2,y2,c,s){return `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="30" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="16" fill="${s}"/>`}
+/* person from the waist up; x = centre, b = waist line (usually hidden by a counter) */
+function person(x,b,o){o=Object.assign({skin:SK[0],hair:'short',hc:HR[0],top:'#2f4a6d',g:'down',mouth:'smile'},o);
+  const sh=b-170,hy=sh-62,s=o.skin,c=o.top;let a='';
+  const L=[x-62,sh+22],R=[x+62,sh+22];
+  const G={down:[[x-80,b-10],[x+80,b-10]],wave:[[x-80,b-10],[x+120,sh-70]],point:[[x-80,b-10],[x+170,sh+10]],pointL:[[x-170,sh+10],[x+80,b-10]],palm:[[x-80,b-10],[x+150,sh+70]],stop:[[x-80,b-10],[x+110,sh-40]],hold:[[x-30,sh+92],[x+30,sh+92]],tray:[[x-80,b-10],[x+140,sh-10]],write:[[x-20,sh+100],[x+40,sh+112]]}[o.g];
+  a+=`<path d="M${x-75} ${b} L${x-75} ${sh+30} Q${x-75} ${sh} ${x-45} ${sh} L${x+45} ${sh} Q${x+75} ${sh} ${x+75} ${sh+30} L${x+75} ${b}Z" fill="${c}"/>`;
+  a+=`<rect x="${x-16}" y="${sh-22}" width="32" height="26" fill="${s}"/>`;
+  if(o.collar)a+=`<path d="M${x-26} ${sh} L${x} ${sh+26} L${x+26} ${sh}" fill="#fff"/>`;
+  if(o.tie)a+=`<path d="M${x-7} ${sh+20} L${x+7} ${sh+20} L${x+9} ${sh+80} L${x} ${sh+92} L${x-9} ${sh+80}Z" fill="${o.tie}"/>`;
+  if(o.vest)a+=`<path d="M${x-75} ${sh+30} L${x-30} ${sh} L${x} ${sh+70} L${x+30} ${sh} L${x+75} ${sh+30} L${x+75} ${b} L${x-75} ${b}Z" fill="${o.vest}"/>`;
+  if(o.apron)a+=`<path d="M${x-48} ${sh+50} L${x+48} ${sh+50} L${x+56} ${b} L${x-56} ${b}Z" fill="${o.apron}"/><path d="M${x-48} ${sh+50} L${x-30} ${sh}M${x+48} ${sh+50} L${x+30} ${sh}" stroke="${o.apron}" stroke-width="6"/>`;
+  if(o.badge)a+=`<rect x="${x+20}" y="${sh+40}" width="40" height="24" rx="4" fill="#fff"/><path d="M${x+26} ${sh+50}h28M${x+26} ${sh+57}h18" stroke="#7a2246" stroke-width="3"/>`;
+  a+=arm(...L,...G[0],c,s)+arm(...R,...G[1],c,s);
+  if(o.item)a+=o.item(o.g==='hold'?[x,sh+82]:G[1]);
+  return a+face(x,hy,o)}
+function bubble(x,y,t,o={}){const w=o.w||(t.length*20+44),hh=o.h||58,tx=o.tail||-1;return `<g><rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="${hh/2}" fill="#fffdf6" stroke="#1d1a1f" stroke-width="3"/><path d="M${x+tx*20} ${y+hh/2-2} l${tx*-14} 24 l${tx*30} -24" fill="#fffdf6" stroke="#1d1a1f" stroke-width="3" stroke-linejoin="round"/><rect x="${x+tx*20-(tx<0?0:16)}" y="${y+hh/2-5}" width="18" height="6" fill="#fffdf6"/><text x="${x}" y="${y+11}" text-anchor="middle" font-size="${o.fs||30}" font-weight="700" fill="#1d1a1f" font-family="Oswald,Inter,sans-serif">${t}</text></g>`}
+const sign=(x,y,w,h,t,bg,fg,fs)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${bg}"/><text x="${x+w/2}" y="${y+h/2+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${fg}" font-family="Oswald,Inter,sans-serif">${t}</text>`;
+/* ---------- props ---------- */
+const P={
+ baguette:([x,y])=>`<g transform="rotate(-25 ${x} ${y})"><rect x="${x-90}" y="${y-14}" width="180" height="28" rx="14" fill="#d79b4c" stroke="#b47a35" stroke-width="2"/><path d="M${x-60} ${y-8}l14 12M${x-20} ${y-8}l14 12M${x+20} ${y-8}l14 12M${x+60} ${y-8}l14 12" stroke="#f3d7a6" stroke-width="4"/><rect x="${x-20}" y="${y-18}" width="60" height="36" fill="#f4ead6" opacity=".9"/></g>`,
+ bag:(x,y)=>`<path d="M${x-40} ${y} L${x-34} ${y-90} L${x+34} ${y-90} L${x+40} ${y}Z" fill="#e9d8b6" stroke="#b9a27a" stroke-width="3"/><path d="M${x-34} ${y-90} l8 -14 h52 l8 14" fill="#d9c49c"/><text x="${x}" y="${y-38}" text-anchor="middle" font-size="16" fill="#8b5a3a" font-style="italic">merci</text><rect x="${x-14}" y="${y-140}" width="16" height="60" rx="8" fill="#d79b4c"/>`,
+ reader:(x,y,amt)=>`<rect x="${x}" y="${y}" width="92" height="134" rx="14" fill="#23272b"/><rect x="${x+12}" y="${y+12}" width="68" height="40" rx="4" fill="#9fe0c0"/><text x="${x+46}" y="${y+40}" text-anchor="middle" font-size="19" font-weight="700" fill="#173a2a" font-family="Oswald,Inter,sans-serif">${amt||''}</text>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${x+14+c*23}" y="${y+64+r*20}" width="17" height="14" rx="3" fill="#59606a"/>`).join('')).join('')}`,
+ coins:(x,y)=>[[0,0,'#c9a14a'],[30,-6,'#d9b45a'],[58,2,'#b87333'],[18,-24,'#c0c4c9']].map(([a,b,c])=>`<ellipse cx="${x+a}" cy="${y+b}" rx="17" ry="8" fill="${c}" stroke="#6b5a2a" stroke-width="2"/>`).join(''),
+ pastry:(x,y)=>[0,1,2].map(i=>`<path d="M${x+i*70-30} ${y} Q${x+i*70} ${y-46} ${x+i*70+30} ${y} Q${x+i*70} ${y-18} ${x+i*70-30} ${y}Z" fill="#d38c38" stroke="#a9671f" stroke-width="2"/>`).join('')+[0,1].map(i=>`<rect x="${x+215+i*70}" y="${y-30}" width="56" height="32" rx="8" fill="#c98235"/><path d="M${x+229+i*70} ${y-26}v24M${x+257+i*70} ${y-26}v24" stroke="#4a2614" stroke-width="5"/>`).join(''),
+ menu:(x,y)=>`<g transform="rotate(-8 ${x} ${y})"><rect x="${x-80}" y="${y-56}" width="160" height="112" rx="6" fill="#fff8e8" stroke="#7a2246" stroke-width="4"/><text x="${x}" y="${y-28}" text-anchor="middle" font-size="18" font-weight="700" fill="#7a2246" font-family="Oswald,Inter,sans-serif">MENU</text><text x="${x-66}" y="${y}" font-size="15" fill="#333">Soupe à l'oignon</text><text x="${x-66}" y="${y+22}" font-size="15" font-weight="700" fill="#333">Poulet rôti</text><text x="${x-66}" y="${y+44}" font-size="15" fill="#333">Crème brûlée</text></g>`,
+ carafe:(x,y)=>`<path d="M${x-14} ${y-110} h28 l-4 30 q36 20 30 70 q-4 10 -40 10 q-36 0 -40 -10 q-6 -50 30 -70z" fill="#d7eef7" stroke="#7fb3c9" stroke-width="3"/><path d="M${x-28} ${y-30} q28 10 56 0" stroke="#7fb3c9" stroke-width="3" fill="none"/>`,
+ glass:(x,y)=>`<path d="M${x-16} ${y-50} h32 l-4 50 h-24z" fill="#e8f5fa" stroke="#9cc3d3" stroke-width="3"/>`,
+ plate:(x,y,food)=>`<ellipse cx="${x}" cy="${y}" rx="70" ry="18" fill="#fff" stroke="#cfc6b4" stroke-width="3"/>${food?`<ellipse cx="${x}" cy="${y-6}" rx="34" ry="12" fill="#c98235"/>`:`<path d="M${x-30} ${y-2} q10 -6 20 0" stroke="#d8cbb0" stroke-width="3" fill="none"/>`}<path d="M${x+80} ${y-4} l40 -6" stroke="#9a9a9a" stroke-width="5" stroke-linecap="round"/>`,
+ bill:(x,y)=>`<ellipse cx="${x}" cy="${y+40}" rx="100" ry="20" fill="#c0c4c9"/><g transform="rotate(-6 ${x} ${y})"><rect x="${x-70}" y="${y-70}" width="140" height="116" fill="#fff" stroke="#bbb" stroke-width="2"/><text x="${x}" y="${y-44}" text-anchor="middle" font-size="16" font-weight="700" fill="#333">L'ADDITION</text><path d="M${x-52} ${y-28}h104M${x-52} ${y-12}h104M${x-52} ${y+4}h80" stroke="#ccc" stroke-width="3"/><text x="${x-52}" y="${y+24}" font-size="12" fill="#333">Service compris</text><text x="${x+54}" y="${y+40}" text-anchor="end" font-size="18" font-weight="700" fill="#7a2246">184,00 €</text></g>`,
+ notepad:([x,y])=>`<rect x="${x-24}" y="${y-36}" width="48" height="62" rx="4" fill="#fff" stroke="#bbb" stroke-width="2"/><path d="M${x-14} ${y-20}h28M${x-14} ${y-8}h28M${x-14} ${y+4}h18" stroke="#999" stroke-width="2"/>`,
+ book:([x,y])=>`<rect x="${x-58}" y="${y-30}" width="116" height="60" rx="4" fill="#7a2246"/><rect x="${x-52}" y="${y-26}" width="104" height="52" fill="#fffdf6"/><path d="M${x} ${y-26}v52M${x-44} ${y-12}h36M${x-44} ${y}h30M${x+8} ${y-12}h36M${x+8} ${y}h28" stroke="#999" stroke-width="2"/>`,
+ tray:([x,y])=>`<ellipse cx="${x}" cy="${y-8}" rx="70" ry="12" fill="#c0c4c9" stroke="#8a8f94" stroke-width="2"/>${[x-34,x,x+30].map(g=>`<path d="M${g-10} ${y-50} h20 l-3 40 h-14z" fill="#f3e3b5" stroke="#c9a14a" stroke-width="2"/>`).join('')}`,
+ clock:(x,y,h,m)=>{const ha=(h%12+m/60)*30*Math.PI/180,ma=m*6*Math.PI/180;return `<circle cx="${x}" cy="${y}" r="42" fill="#fffdf6" stroke="#5a4636" stroke-width="6"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{const a=i*30*Math.PI/180;return `<circle cx="${x+34*Math.sin(a)}" cy="${y-34*Math.cos(a)}" r="2.5" fill="#5a4636"/>`}).join('')}<path d="M${x} ${y} L${x+20*Math.sin(ha)} ${y-20*Math.cos(ha)}" stroke="#1d1a1f" stroke-width="6" stroke-linecap="round"/><path d="M${x} ${y} L${x+30*Math.sin(ma)} ${y-30*Math.cos(ma)}" stroke="#1d1a1f" stroke-width="4" stroke-linecap="round"/>`},
+ backpack:(x,y,open)=>`<rect x="${x-50}" y="${y-110}" width="100" height="120" rx="26" fill="#3a6fc1"/><rect x="${x-34}" y="${y-40}" width="68" height="40" rx="10" fill="#2d58a0"/>${open?`<path d="M${x-50} ${y-84} Q${x} ${y-150} ${x+50} ${y-84}" fill="#2d58a0"/><rect x="${x-34}" y="${y-104}" width="22" height="30" fill="#f6d77a"/><rect x="${x-6}" y="${y-110}" width="30" height="36" fill="#fff"/>`:`<path d="M${x-30} ${y-110} q30 -30 60 0" stroke="#2d58a0" stroke-width="8" fill="none"/>`}`,
+ arch:(x,y)=>`<rect x="${x}" y="${y}" width="24" height="240" fill="#9aa3ab"/><rect x="${x+130}" y="${y}" width="24" height="240" fill="#9aa3ab"/><rect x="${x}" y="${y}" width="154" height="28" fill="#7d868f"/><circle cx="${x+77}" cy="${y+14}" r="7" fill="#3bb273"/>`,
+ hangers:(x,y)=>`<path d="M${x} ${y}h240" stroke="#6b5a4a" stroke-width="6"/>${[0,1,2,3].map(i=>`<path d="M${x+30+i*55} ${y} v10 l-22 18 h44 z" fill="none" stroke="#6b5a4a" stroke-width="3"/><rect x="${x+12+i*55}" y="${y+28}" width="36" height="${70+(i%2)*20}" rx="8" fill="${['#b5533c','#3a6fc1','#5f7d4a','#7a2246'][i]}"/>`).join('')}`,
+ painting:(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#c9a14a"/><rect x="${x+12}" y="${y+12}" width="${w-24}" height="${h-24}" fill="#5f7d8f"/><path d="M${x+12} ${y+h-12} L${x+w*.35} ${y+h*.45} L${x+w*.55} ${y+h*.7} L${x+w*.72} ${y+h*.4} L${x+w-12} ${y+h-12}Z" fill="#3f5a4a"/><circle cx="${x+w*.75}" cy="${y+h*.28}" r="${h*.09}" fill="#f6d77a"/>`,
+ noflash:(x,y)=>`<circle cx="${x}" cy="${y}" r="44" fill="#fff" stroke="#c8322b" stroke-width="8"/><rect x="${x-24}" y="${y-12}" width="48" height="32" rx="5" fill="#333"/><rect x="${x-10}" y="${y-20}" width="20" height="10" fill="#333"/><circle cx="${x}" cy="${y+4}" r="9" fill="#fff"/><path d="M${x+14} ${y-34} l-8 14 h8 l-8 14" stroke="#f6c23a" stroke-width="4" fill="none"/><path d="M${x-31} ${y-31} L${x+31} ${y+31}" stroke="#c8322b" stroke-width="8"/>`,
+ phone:(x,y,flash)=>`<rect x="${x-26}" y="${y-48}" width="52" height="92" rx="8" fill="#22262b"/><rect x="${x-20}" y="${y-40}" width="40" height="70" rx="3" fill="#6f8fa8"/>${flash?`<circle cx="${x}" cy="${y-60}" r="14" fill="#fff6b0"/><path d="M${x} ${y-96}v18M${x-30} ${y-80}l12 10M${x+30} ${y-80}l-12 10M${x-38} ${y-56}h16M${x+22} ${y-56}h16" stroke="#e8b62a" stroke-width="5" stroke-linecap="round"/>`:''}`,
+ euflag:(x,y)=>`<rect x="${x}" y="${y}" width="96" height="64" fill="#1f4aa8"/>${Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return `<circle cx="${x+48+20*Math.sin(a)}" cy="${y+32-20*Math.cos(a)}" r="3.5" fill="#f6d02a"/>`}).join('')}`,
+ ticket:([x,y])=>`<g transform="rotate(-10 ${x} ${y})"><rect x="${x-40}" y="${y-22}" width="80" height="44" rx="4" fill="#fff8e8" stroke="#7a2246" stroke-width="3"/><path d="M${x+14} ${y-22}v44" stroke="#7a2246" stroke-width="2" stroke-dasharray="4 4"/><text x="${x-14}" y="${y+6}" text-anchor="middle" font-size="12" font-weight="700" fill="#7a2246">BILLET</text></g>`
+};
+/* ---------- backgrounds ---------- */
+const BG={
+ boul:()=>`<rect width="${W}" height="${H}" fill="#f4e7cf"/><rect width="${W}" height="20" fill="#e6d3b1"/><rect x="20" y="40" width="210" height="110" rx="8" fill="#2e3336" stroke="#7a5236" stroke-width="7"/>${[['Baguette','1,20'],['Chocolatine','1,40'],['Canelé','1,90']].map(([a,b],i)=>`<text x="36" y="${76+i*28}" fill="#f3f1ea" font-size="19">${a}</text><text x="214" y="${76+i*28}" fill="#f3f1ea" font-size="19" text-anchor="end">${b} €</text>`).join('')}<rect x="640" y="60" width="150" height="12" fill="#6d4329"/>${[0,1,2,3,4].map(i=>`<rect x="${652+i*28}" y="${-30+60}" width="18" height="100" rx="9" fill="#d79b4c" stroke="#b47a35" stroke-width="2" transform="rotate(${i%2?6:-6} ${661+i*28} 80)"/>`).join('')}`,
+ counter:(c='#8b5a3a',top='#6d4329')=>`<rect y="282" width="${W}" height="98" fill="${c}"/><rect y="272" width="${W}" height="14" fill="${top}"/>`,
+ glass:()=>`<rect x="20" y="214" width="420" height="68" fill="#e9f4f6" opacity=".75" stroke="#bcae95" stroke-width="4"/>`,
+ bras:(night)=>`<rect width="${W}" height="${H}" fill="#6b1f2e"/><rect y="0" width="${W}" height="16" fill="#3e1219"/><rect x="40" y="40" width="190" height="200" rx="90" fill="${night?'#1d2a4a':'#cfe6ee'}" stroke="#c9a14a" stroke-width="8"/>${night?`<circle cx="180" cy="90" r="18" fill="#fff2b8"/><circle cx="170" cy="86" r="16" fill="#1d2a4a"/>${[[80,80],[120,130],[190,170],[100,190]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.5" fill="#fff"/>`).join('')}`:''}<rect x="560" y="40" width="220" height="150" rx="8" fill="#d9c08a" opacity=".35" stroke="#c9a14a" stroke-width="6"/>${[300,520].map(x=>`<path d="M${x} 0v40" stroke="#c9a14a" stroke-width="3"/><circle cx="${x}" cy="58" r="20" fill="#fff0c2" stroke="#c9a14a" stroke-width="3"/>`).join('')}<rect y="220" width="${W}" height="10" fill="#3e1219"/>`,
+ table:()=>`<rect y="292" width="${W}" height="88" fill="#3e1219"/><path d="M0 286 H${W} V380 H0Z" fill="#fbf7ef"/><path d="M0 286 H${W}" stroke="#e5dccb" stroke-width="5"/>`,
+ musee:()=>`<rect width="${W}" height="${H}" fill="#ece6dc"/><rect y="250" width="${W}" height="130" fill="#b9a586"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${i*100} 250 L${i*100-60} 380" stroke="#a8946f" stroke-width="3"/>`).join('')}<path d="M0 30 H${W}" stroke="#d6cdbf" stroke-width="4"/>`,
+ desk:()=>`<rect y="276" width="${W}" height="104" fill="#3d4a5c"/><rect y="266" width="${W}" height="14" fill="#2b3644"/>`,
+ market:()=>`<rect width="${W}" height="${H}" fill="#cfe6ee"/><rect y="200" width="${W}" height="180" fill="#d9cbb3"/>${Array.from({length:10},(_,i)=>`<path d="M${i*80} 0 h80 v70 q-40 26 -80 0z" fill="${i%2?'#fff':'#2f6b4a'}"/>`).join('')}<rect y="0" width="${W}" height="10" fill="#1f4a33"/>`,
+ crates:()=>`<rect y="276" width="${W}" height="104" fill="#a8743f"/>${[0,1,2,3,4].map(i=>`<rect x="${10+i*160}" y="236" width="140" height="44" rx="4" fill="#c98b4f" stroke="#8f5f2a" stroke-width="3"/>${Array.from({length:6},(_,k)=>`<circle cx="${30+i*160+k*20}" cy="236" r="12" fill="${['#d8352b','#f0a329','#7aa83a','#e27a3e','#b5223a'][i]}"/>`).join('')}`).join('')}`,
+ shop:()=>`<rect width="${W}" height="${H}" fill="#eef0ea"/>${[60,140,220].map(y=>`<rect x="20" y="${y}" width="300" height="8" fill="#b8b0a2"/>${Array.from({length:8},(_,k)=>`<rect x="${28+k*36}" y="${y-44}" width="28" height="44" rx="3" fill="${['#e2574c','#f0b84a','#4c8fd6','#6dbb7a','#b07acc'][(k+y)%5]}"/>`).join('')}`).join('')}`,
+ metro:()=>`<rect width="${W}" height="${H}" fill="#e9e4d9"/>${Array.from({length:23},(_,i)=>Array.from({length:22},(_,j)=>`<rect x="${i*36+(j%2)*18-18}" y="${j*18}" width="33" height="15" rx="4" fill="#fbf9f4" stroke="#d8d1c2"/>`).join('')).join('')}`,
+ station:()=>`<rect width="${W}" height="${H}" fill="#dfe3e6"/>${[0,1,2,3,4,5].map(i=>`<path d="M${i*160} 0 L${i*160+80} 120" stroke="#b8c0c6" stroke-width="6"/>`).join('')}<rect y="290" width="${W}" height="90" fill="#9aa3ab"/>`,
+ pharma:()=>`<rect width="${W}" height="${H}" fill="#eef5f0"/>${Array.from({length:5},(_,r)=>Array.from({length:6},(_,c)=>`<rect x="${470+c*52}" y="${30+r*46}" width="46" height="40" rx="3" fill="#fff" stroke="#c7d6cc" stroke-width="2"/><rect x="${486+c*52}" y="${48+r*46}" width="14" height="4" fill="#9fb7a8"/>`).join('')).join('')}`,
+ home:()=>`<rect width="${W}" height="${H}" fill="#f6efe3"/><rect x="560" y="40" width="190" height="150" rx="8" fill="#cfe6ee" stroke="#b9a27a" stroke-width="8"/><path d="M655 40v150M560 115h190" stroke="#b9a27a" stroke-width="6"/><rect y="270" width="${W}" height="110" fill="#b9813f"/><rect y="262" width="${W}" height="12" fill="#8f5f2a"/>`
+};
+const svg=(label,body)=>`<svg class="msvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}" font-family="Inter,sans-serif">${body}</svg>`;
+/* the people */
+const BAKER={skin:SK[1],hair:'short',hc:HR[0],top:'#fff',apron:'#2f4a6d',hat:'toque',mous:true};
+const SERVER={skin:SK[3],hair:'short',hc:HR[2],top:'#fff',vest:'#1d1a1f',apron:'#fff',collar:true,tie:'#1d1a1f'};
+const AGENT={skin:SK[4],hair:'bun',hc:HR[3],top:'#7a2246',badge:true,collar:true};
+const GUARD={skin:SK[2],hair:'short',hc:HR[2],top:'#1f2b45',hat:'cap',badge:true};
+const ATT={skin:SK[0],hair:'curly',hc:HR[1],top:'#3d4a5c',badge:true,glasses:true};
+const VENDOR={skin:SK[0],hair:'short',hc:HR[4],top:'#5f7d4a',apron:'#2f6b4a',mous:true};
+const CASHIER={skin:SK[2],hair:'long',hc:HR[0],top:'#d9412b',badge:true};
+const PHARM={skin:SK[4],hair:'short',hc:HR[1],top:'#fff',collar:true,glasses:true};
+const STUDENT={skin:SK[1],hair:'curly',hc:HR[0],top:'#f6d77a'};
+const ITEMS={
+ 'A punnet of strawberries':([x,y])=>`<rect x="${x-40}" y="${y-30}" width="80" height="40" rx="4" fill="#4a8b4a"/>${[[-26,-32],[-8,-38],[10,-34],[28,-30],[-16,-48],[4,-52],[20,-46]].map(([a,b])=>`<path d="M${x+a-10} ${y+b} q10 26 20 0z" fill="#d8352b"/>`).join('')}`,
+ 'A bottle of water':([x,y])=>`<rect x="${x-16}" y="${y-80}" width="32" height="100" rx="10" fill="#cfe9f5" stroke="#5aa3c9" stroke-width="3"/><rect x="${x-8}" y="${y-96}" width="16" height="18" fill="#2f7dc1"/><rect x="${x-16}" y="${y-48}" width="32" height="24" fill="#2f7dc1"/>`,
+ 'A piece of cheese':([x,y])=>`<path d="M${x-50} ${y+10} L${x+50} ${y+10} L${x+50} ${y-30} Z" fill="#f2c94c" stroke="#c99a1e" stroke-width="3"/><circle cx="${x+28}" cy="${y-6}" r="6" fill="#d9ab2a"/><circle cx="${x+10}" cy="${y+2}" r="4" fill="#d9ab2a"/>`,
+ 'Two apricots and a peach':([x,y])=>`<circle cx="${x-34}" cy="${y}" r="20" fill="#f29b3a"/><circle cx="${x+2}" cy="${y+2}" r="20" fill="#f29b3a"/><circle cx="${x+42}" cy="${y-6}" r="28" fill="#f07b5a"/><path d="M${x+42} ${y-34} q8 -10 18 -6" stroke="#4a8b4a" stroke-width="5" fill="none"/>`,
+ 'A sandwich':([x,y])=>`<rect x="${x-70}" y="${y-18}" width="140" height="36" rx="18" fill="#d79b4c" stroke="#b47a35" stroke-width="3"/><path d="M${x-62} ${y} h124" stroke="#6dbb7a" stroke-width="6"/><path d="M${x-62} ${y+6} h124" stroke="#e8a0a0" stroke-width="5"/>`
+};
+const LIB={
+ /* boulangerie */
+ 's-boul:a':['The baker smiles and waves from behind the counter.',()=>BG.boul()+person(500,330,Object.assign({g:'wave'},BAKER))+bubble(355,110,'Bonjour !',{tail:1})+BG.glass()+P.pastry(70,270)+BG.counter()],
+ 's-boul:b':['The baker gestures at the bread and pastries, waiting for your order.',()=>BG.boul()+person(500,330,Object.assign({g:'pointL'},BAKER))+bubble(620,80,'?',{w:70})+BG.glass()+P.pastry(70,270)+BG.counter()],
+ 's-boul:c':['The baker holds up your baguette and asks if you want anything else.',()=>BG.boul()+person(500,330,Object.assign({g:'hold',item:P.baguette},BAKER))+bubble(330,110,'+ ?',{tail:1,w:90})+BG.glass()+P.pastry(70,270)+BG.counter()],
+ 's-boul:d':['At the till: a card reader and a sign saying card payments start at 5 euros, with coins ready on the counter.',()=>BG.boul()+person(330,330,Object.assign({g:'palm'},BAKER))+BG.counter()+P.reader(520,160,'')+`<rect x="616" y="150" width="170" height="84" rx="6" fill="#fff" stroke="#c8322b" stroke-width="4"/><text x="701" y="186" text-anchor="middle" font-size="22" font-weight="700" fill="#c8322b" font-family="Oswald,Inter,sans-serif">CB à partir</text><text x="701" y="216" text-anchor="middle" font-size="22" font-weight="700" fill="#c8322b" font-family="Oswald,Inter,sans-serif">de 5 €</text>`+P.coins(560,330)+bubble(450,80,'€',{w:70})],
+ 's-boul:e':['The baker waves goodbye as you pick up your paper bag.',()=>BG.boul()+person(500,330,Object.assign({g:'wave'},BAKER))+bubble(360,110,'Bonne journée !',{tail:1,fs:24,w:250})+BG.glass()+P.pastry(70,270)+BG.counter()+P.bag(250,300)],
+ /* brasserie */
+ 's-dinner:a':['Evening at a brasserie: a server in a black waistcoat greets you at the door.',()=>BG.bras(1)+person(480,320,Object.assign({g:'wave'},SERVER))+bubble(300,120,'Bonsoir !',{tail:1})+BG.table()],
+ 's-dinner:b':['The server checks the reservation book.',()=>BG.bras(1)+person(480,320,Object.assign({g:'hold',item:P.book},SERVER))+bubble(660,100,'?',{w:70})+BG.table()],
+ 's-dinner:c':['The server holds a tray of glasses. A jug of tap water sits on the table.',()=>BG.bras(1)+person(430,320,Object.assign({g:'tray',item:P.tray},SERVER))+BG.table()+P.carafe(150,350)+P.glass(240,350)+P.glass(290,350)],
+ 's-dinner:d':['The server stands ready with a notepad. The menu lists roast chicken.',()=>BG.bras(1)+person(520,320,Object.assign({g:'write',item:P.notepad},SERVER))+bubble(680,100,'?',{w:70})+BG.table()+P.menu(190,330)],
+ 's-dinner:e':['Empty plates, a clock showing ten past nine, and the server busy elsewhere with a tray.',()=>BG.bras(1)+P.clock(400,110,9,10)+person(650,320,Object.assign({g:'tray',item:P.tray,mouth:'flat'},SERVER))+BG.table()+P.plate(160,340)+P.plate(380,346)],
+ 's-dinner:f':['The bill on a saucer: service included, 184 euros.',()=>BG.bras(1)+person(560,320,Object.assign({g:'palm'},SERVER))+BG.table()+P.bill(240,320)],
+ 's-dinner:g':['The server waves goodnight.',()=>BG.bras(1)+person(480,320,Object.assign({g:'wave'},SERVER))+bubble(290,120,'Bonne soirée !',{tail:1,fs:26})+BG.table()],
+ /* museum */
+ 's-musee:a':['A museum ticket desk with a Billetterie sign.',()=>BG.musee()+P.painting(560,50,200,150)+sign(60,40,250,56,'Billetterie','#7a2246','#fff',30)+person(330,290,Object.assign({g:'palm'},AGENT))+bubble(560,240,'Combien ?',{tail:-1,fs:26})+BG.desk()+P.ticket([150,300])],
+ 's-musee:b':['The ticket agent asks about EU residency, next to a European flag.',()=>BG.musee()+P.euflag(80,70)+sign(60,170,150,44,'Tarifs','#3d4a5c','#fff',24)+person(400,290,Object.assign({g:'palm'},AGENT))+bubble(600,120,'UE ?',{w:110})+BG.desk()],
+ 's-musee:c':['A security guard by the scanner arch points at your open backpack.',()=>BG.musee()+P.arch(560,40)+person(330,300,Object.assign({g:'point'},GUARD))+BG.desk()+P.backpack(530,320,1)],
+ 's-musee:d':['The guard points the way to the cloakroom, where coats and bags hang.',()=>BG.musee()+sign(520,40,250,56,'Vestiaire →','#3d4a5c','#fff',30)+P.hangers(530,130)+person(260,300,Object.assign({g:'point'},GUARD))+BG.desk()+P.backpack(120,330,0)],
+ 's-musee:e':['In the gallery, an attendant raises a hand: a no-flash sign hangs by a painting.',()=>BG.musee()+P.painting(60,40,280,200)+P.noflash(420,100)+person(600,300,Object.assign({g:'stop',mouth:'o'},ATT))+P.phone(400,300,1)],
+ /* covers and other missions */
+ 'cover:s-route':['A Paris métro entrance with a person holding a map.',()=>BG.metro()+sign(60,40,360,80,'MÉTRO','#1d3a8a','#fff',52)+`<rect x="90" y="150" width="300" height="150" rx="6" fill="#fff" stroke="#7a7466" stroke-width="5"/>${[['#be418d','M110 200 C200 230 280 170 370 220'],['#f2c931','M110 250 C200 240 290 280 370 260'],['#6fb8a4','M150 160 C180 220 230 260 210 290']].map(([c,d])=>`<path d="${d}" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}<circle cx="232" cy="226" r="8" fill="#fff" stroke="#111" stroke-width="4"/>`+person(600,380,Object.assign({g:'hold',item:([x,y])=>`<rect x="${x-60}" y="${y-36}" width="120" height="70" rx="4" fill="#fff" stroke="#999" stroke-width="2"/><path d="M${x-48} ${y-10} C${x-10} ${y+10} ${x+10} ${y-20} ${x+48} ${y}" stroke="#be418d" stroke-width="5" fill="none"/>`},STUDENT))],
+ 'cover:s-train':['A station departure board above a high-speed train.',()=>BG.station()+`<rect x="280" y="30" width="460" height="170" rx="8" fill="#13233f"/><text x="300" y="66" font-size="22" font-weight="700" fill="#f6d77a" font-family="Oswald,Inter,sans-serif">Départs</text>${[['14:08','Bordeaux St-Jean','4'],['14:22','Rennes',''],['14:40','Nantes','7']].map(([a,b,c],i)=>`<text x="300" y="${104+i*34}" font-size="21" fill="#fff" font-family="Oswald,Inter,sans-serif">${a}</text><text x="390" y="${104+i*34}" font-size="21" fill="#fff" font-family="Oswald,Inter,sans-serif">${b}</text><text x="710" y="${104+i*34}" font-size="21" fill="#f6d77a" text-anchor="end" font-family="Oswald,Inter,sans-serif">${c}</text>`).join('')}<path d="M380 300 Q560 200 800 220 V300Z" fill="#e8ebee"/><path d="M420 290 Q560 228 800 240 V260 Q600 262 440 300Z" fill="#7a2246"/><path d="M470 250 Q520 232 580 230 V256 Q520 258 470 270Z" fill="#2d3d4f"/><rect x="380" y="296" width="420" height="10" fill="#555"/>`+person(140,380,Object.assign({g:'hold',item:P.ticket},STUDENT))],
+ 'cover:s-dose':['A pharmacy counter with a medicine box and a clock.',()=>BG.pharma()+`<g transform="translate(120 40)"><rect x="0" y="40" width="40" height="120" fill="#2fa84f"/><rect x="-40" y="80" width="120" height="40" fill="#2fa84f"/><rect x="0" y="40" width="40" height="120" fill="none" stroke="#1f7a37" stroke-width="3"/></g>`+P.clock(320,110,8,0)+person(620,300,Object.assign({g:'palm'},PHARM))+BG.counter('#e0e6e2','#c7d6cc')+`<rect x="190" y="230" width="150" height="76" rx="6" fill="#fff" stroke="#2f7dc1" stroke-width="4"/><text x="265" y="264" text-anchor="middle" font-size="18" font-weight="700" fill="#2f7dc1">PARACÉTAMOL</text><text x="265" y="290" text-anchor="middle" font-size="16" fill="#2f7dc1">1000 mg</text>`],
+ 'cover:s-card':['A phone showing a health card with a medical cross, on a desk at home.',()=>BG.home()+`<rect x="250" y="60" width="200" height="290" rx="24" fill="#22262b"/><rect x="262" y="84" width="176" height="244" rx="8" fill="#fffdf6"/><rect x="262" y="84" width="176" height="44" fill="#7a2246"/><text x="350" y="113" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Ma fiche santé</text><g transform="translate(330 146)"><rect x="12" y="0" width="16" height="40" fill="#c8322b"/><rect x="0" y="12" width="40" height="16" fill="#c8322b"/></g>${[200,222,244,266,288].map((y,i)=>`<rect x="280" y="${y}" width="${[140,110,130,90,120][i]}" height="8" rx="4" fill="#d8d0c2"/>`).join('')}<rect x="560" y="250" width="160" height="20" rx="4" fill="#7a2246"/>`],
+ 'cover:s-fast':['A cashier at a shop till talking quickly, with speed lines.',()=>BG.shop()+person(500,330,Object.assign({g:'palm',mouth:'o'},CASHIER))+`<path d="M380 90h80M360 120h100M390 150h70" stroke="#7a2246" stroke-width="6" stroke-linecap="round"/>`+bubble(260,120,'?!',{tail:1,w:80})+BG.counter('#3d4a5c','#2b3644')+P.reader(110,180,'')],
+ 'cover:s-coins':['A market stall under a striped awning with a vendor and crates of fruit.',()=>BG.market()+person(400,290,Object.assign({g:'palm'},VENDOR))+BG.crates()+P.coins(640,330)],
+ 'fast':['A cashier at the till asks you a quick question.',()=>BG.shop()+person(500,330,Object.assign({g:'palm',mouth:'o'},CASHIER))+`<path d="M380 90h80M360 120h100M390 150h70" stroke="#7a2246" stroke-width="6" stroke-linecap="round"/>`+bubble(260,120,'?',{tail:1,w:70})+BG.counter('#3d4a5c','#2b3644')+P.reader(110,180,'')]
+};
+Object.keys(ITEMS).forEach((k,i)=>{LIB['coins:'+i]=[`A market vendor holds up ${k.toLowerCase()}. The price tag shows a question mark: listen for the price.`,()=>BG.market()+person(400,290,Object.assign({g:'hold',item:ITEMS[k]},VENDOR))+`<rect x="560" y="110" width="110" height="64" rx="6" fill="#fffdf6" stroke="#1d1a1f" stroke-width="3" transform="rotate(6 615 142)"/><text x="615" y="157" text-anchor="middle" font-size="40" font-weight="700" fill="#7a2246" font-family="Oswald,Inter,sans-serif" transform="rotate(6 615 142)">? €</text>`+BG.crates()]});
+['s-boul','s-dinner','s-musee'].forEach(id=>LIB['cover:'+id]=LIB[id+':a']);
+LIB['s-boul:d1']=LIB['s-boul:d2']=LIB['s-boul:d'];
+function get(k){const e=LIB[k];return e?svg(e[0],e[1]()):''}
+return {get,has:k=>!!LIB[k],keys:()=>Object.keys(LIB)};
+})();
+
 const MIS=[
  {id:'s-boul',g:'greet',type:'dialog',t:`A morning at the boulangerie`,place:`Bordeaux`,min:3,skills:[`Greeting`,`Ordering by pointing`,`Answering « Et avec ça ? »`,`Paying and leaving politely`],intro:`It's 8 a.m. in Bordeaux and you're buying breakfast. Listen to the baker, then choose what you'd say.`,
   nodes:{
@@ -782,9 +955,11 @@ const TRAIN=[
 ];
 const DOSE={first:8,hours:[7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]};
 const CARD={
- allergy:[['arachides','peanuts'],['fruits à coque','tree nuts'],['gluten','gluten'],['lait','milk'],['œufs','eggs'],['fruits de mer','seafood / shellfish'],['pénicilline','penicillin']],
- diet:[['Je ne mange pas de viande.','I don\'t eat meat.'],['Je ne mange pas de porc.','I don\'t eat pork.'],['Je mange halal.','I eat halal.'],['Je ne bois pas d\'alcool.','I don\'t drink alcohol.']],
- cond:[['J\'ai de l\'asthme.','I have asthma.'],['J\'ai du diabète.','I have diabetes.'],['J\'ai de l\'épilepsie.','I have epilepsy.']]
+ allergy:[['arachides','peanuts'],['fruits à coque','tree nuts'],['gluten','gluten'],['lait','milk'],['œufs','eggs'],['fruits de mer','seafood / shellfish'],['pénicilline','penicillin'],["sésame", "sesame"],["soja", "soy"],["moutarde", "mustard"],["poisson", "fish"],["aspirine", "aspirin"],["ibuprofène", "ibuprofen"],["latex", "latex"],["piqûres de guêpe et d'abeille", "wasp and bee stings"]],
+ diet:[['Je ne mange pas de viande.','I don\'t eat meat.'],['Je ne mange pas de porc.','I don\'t eat pork.'],['Je mange halal.','I eat halal.'],['Je ne bois pas d\'alcool.','I don\'t drink alcohol.'],["Je suis végétarien(ne).", "I'm vegetarian."],["Je suis végan(e) : pas de viande, de poisson, d'œufs, de lait ni de miel.", "I'm vegan: no meat, fish, eggs, milk or honey."],["Je mange casher.", "I eat kosher."],["Je suis intolérant(e) au lactose.", "I'm lactose intolerant."],["Je suis cœliaque : pas de gluten, même en petite quantité.", "I have coeliac disease: no gluten, even a small amount."]],
+ cond:[['J\'ai de l\'asthme.','I have asthma.'],['J\'ai du diabète.','I have diabetes.'],['J\'ai de l\'épilepsie.','I have epilepsy.'],["J'ai une maladie cardiaque.", "I have a heart condition."],["J'ai de l'hypertension.", "I have high blood pressure."],["J'ai des migraines.", "I get migraines."],["J'ai le mal des transports.", "I get motion sickness."]],
+ sev:[["Mon allergie est grave : risque de choc anaphylactique.", "My allergy is severe: risk of anaphylactic shock."], ["J'ai un stylo d'adrénaline sur moi.", "I carry an adrenaline pen (EpiPen)."], ["Même une petite trace peut me rendre malade.", "Even a small trace can make me ill."]],
+ help:[["Je suis sourd(e) ou malentendant(e). Écrivez-moi, s'il vous plaît.", "I'm deaf or hard of hearing. Please write it down."], ["Je suis autiste. Parlez-moi calmement, avec des phrases simples.", "I'm autistic. Please speak calmly, in simple sentences."], ["Je fais parfois des crises de panique. J'ai besoin d'un endroit calme.", "I sometimes have panic attacks. I need a quiet place."], ["Diabète : si je semble confus(e), donnez-moi du sucre.", "Diabetes: if I seem confused, give me sugar."], ["J'ai une mobilité réduite.", "I have limited mobility."]]
 };
 const FAST=[
  {fr:`C'est pour emporter ou sur place ?`,o:[[`To take away or to eat here?`,1,`Right: emporter = take away, sur place = eat here. Answer « Sur place » or « À emporter ».`],[`Do you want a bag?`,`Not this time. Listen for « emporter » and « sur place ».`],[`Cash or card?`,`Not this time. Listen again for « emporter ».`]]},
@@ -911,7 +1086,7 @@ function scene(){
 }
 function list(){
   const s=SCENES[cur];
-  side.innerHTML=`<div class="shead"><h3>Scene hotspots</h3><span class="cnt">${st.found[cur].length} / ${s.spots.length} explored</span></div><p class="hint">${st.goals&&st.goals.length?'☆ Stars match your goals and come first.':'Tap a number in the picture or pick one here.'}</p>
+  side.innerHTML=`<details class="bgbox" open><summary>Background: ${s.title}</summary>${SCENEBG[cur].map(t=>`<p>${t}</p>`).join('')}</details><div class="shead"><h3>Scene hotspots</h3><span class="cnt">${st.found[cur].length} / ${s.spots.length} explored</span></div><p class="hint">${st.goals&&st.goals.length?'☆ Stars match your goals and come first.':'Tap a number in the picture or pick one here.'}</p>
   <ul class="list">${s.spots.map((p,i)=>[p,i]).sort((a,b)=>mine(cur,b[0].id)-mine(cur,a[0].id)).map(([p,i])=>`<li><button data-s="${p.id}" class="${mine(cur,p.id)?'mine':''}"><span class="num">${i+1}</span><span class="tt"><b>${p.title}</b><small>${mine(cur,p.id)?'★ ':''}${KIND[p.kind]}</small></span>${st.found[cur].includes(p.id)?'<span class="ck" aria-label="explored">✓</span>':''}</button></li>`).join('')}</ul>`;
 }
 function card(id){
@@ -996,7 +1171,7 @@ function startSim(id){const m=MIS.find(x=>x.id===id);sim={id,score:0,max:0,first
   if(m.type==='route'||m.type==='train')Object.assign(sim,{step:0,max:(m.type==='route'?ROUTE.steps:TRAIN).length});
   if(m.type==='coins')Object.assign(sim,{round:0,tray:[],rev:false,paid:false,heard:0,max:PRICES.length});
   if(m.type==='dose')Object.assign(sim,{picks:[DOSE.first],max:1});
-  if(m.type==='card'){sim.max=1;st.card=st.card||{a:[],d:[],c:[],meds:'',contact:''}}
+  if(m.type==='card'){sim.max=1;st.card=Object.assign({a:[],s:[],d:[],c:[],h:[],meds:'',contact:'',blood:'',ins:''},st.card||{})}
   if(m.type==='fast')Object.assign(sim,{r:0,phase:'listen',plan:0,max:FAST.length});
 }
 function finishSim(){const m=MIS.find(x=>x.id===sim.id),prev=st.mis[m.id]||{};sim.done=true;
@@ -1018,7 +1193,7 @@ function simBody(){const m=MIS.find(x=>x.id===sim.id);
    ${m.prac?`<p class="prac" style="margin-top:14px"><span>Practise more in the scenes:</span>${m.prac.map(([sc,sp,l])=>`<button class="ic" data-jump="${sc}:${sp}">${l}</button>`).join('')}</p>`:''}
    <div class="row" style="margin-top:16px"><button class="chunk" data-simstart="${m.id}">Play again</button><button class="ghost" data-simexit>Back to missions</button></div></div>`}
   if(m.type==='dialog'){const n=m.nodes[sim.node],ids=Object.keys(m.nodes),pos=ids.indexOf(sim.node);
-    return `<div class="dots">${ids.slice(0,ids.length-(m.id==='s-boul'?1:0)).map((_,k)=>`<span class="${k<pos?'past':k===pos?'now':''}"></span>`).join('')}</div>${n.ctx?`<p class="ctx">${n.ctx}</p>`:''}
+    return `${MA.has(m.id+':'+sim.node)?`<div class="simart">${MA.get(m.id+':'+sim.node)}</div>`:''}<div class="dots">${ids.slice(0,ids.length-(m.id==='s-boul'?1:0)).map((_,k)=>`<span class="${k<pos?'past':k===pos?'now':''}"></span>`).join('')}</div>${n.ctx?`<p class="ctx">${n.ctx}</p>`:''}
     <div class="npc"><p class="who">${n.who}</p><p class="fr" lang="fr">${n.fr==='…'?'<i>…</i>':`« ${n.fr} »`}</p>${n.pr?`<p class="pr"><span>Say it:</span> ${n.pr}</p>`:''}${n.fr!=='…'?`<div class="row"><button class="btn" data-simsay="1">Listen</button><button class="btn alt" data-simsay="0.6">Slowly</button></div><details><summary>Show English</summary><p>${n.en}</p></details>`:`<p>${n.en}</p>`}${n.screen?`<p class="till">Till screen: <b>${n.screen}</b></p>`:''}</div>
     <p class="q">What do you do?</p><div class="opts dl">${perm(n.opts.length,sim.id+sim.node).map(k=>{const o=n.opts[k];return `<button data-dopt="${k}" ${sim.fb&&sim.fb.ok?'disabled':''} class="${sim.fb&&sim.fb.k===k?(sim.fb.ok?'ok':'no'):''}"><span lang="fr">${o.t}</span>${o.en?`<small>${o.en}</small>`:''}</button>`}).join('')}</div>
     ${sim.fb?`<p class="fb ${sim.fb.ok?'ok':'no'}">${sim.fb.t}</p>`:''}${sim.fb&&sim.fb.ok?`<button class="chunk" data-dnext>Continue →</button>`:''}`}
@@ -1026,7 +1201,7 @@ function simBody(){const m=MIS.find(x=>x.id===sim.id);
   if(m.type==='train')return `<div class="simgrid trn"><div>${boardHTML()}</div><div>${stepEngine(TRAIN,sim.step)}</div></div>`;
   if(m.type==='coins'){const P=PRICES[sim.round],sum=sim.tray.reduce((a,b)=>a+b,0);
     return `<p class="ey">Purchase ${sim.round+1} of ${PRICES.length}</p><div class="dots">${PRICES.map((_,k)=>`<span class="${k<sim.round?'past':k===sim.round?'now':''}"></span>`).join('')}</div>
-    <div class="npc"><p class="who">Market stall · ${P.item}</p><div class="row"><button class="btn" data-simsay="1">Listen to the price</button><button class="btn alt" data-simsay="0.6">Slowly</button>${!sim.rev&&!sim.paid?'<button class="ic" data-reveal>Show the price</button>':''}</div>${sim.rev||sim.paid?`<p class="fr" lang="fr">« ${P.fr} »</p><p class="till">Price: <b>${cents(P.c)}</b></p>`:'<p class="voice">Listen first. Reading the price is fine if you need it.</p>'}</div>
+    <div class="simart">${MA.get('coins:'+sim.round)}</div><div class="npc"><p class="who">Market stall · ${P.item}</p><div class="row"><button class="btn" data-simsay="1">Listen to the price</button><button class="btn alt" data-simsay="0.6">Slowly</button>${!sim.rev&&!sim.paid?'<button class="ic" data-reveal>Show the price</button>':''}</div>${sim.rev||sim.paid?`<p class="fr" lang="fr">« ${P.fr} »</p><p class="till">Price: <b>${cents(P.c)}</b></p>`:'<p class="voice">Listen first. Reading the price is fine if you need it.</p>'}</div>
     <p class="q">Tap coins and notes to pay:</p><div class="purse">${COINS.map(c=>`<button class="coin ${c>=500?'note':c>=100?'bi':c>=10?'gold':'cu'}" data-coin="${c}" ${sim.paid?'disabled':''} aria-label="Add ${cents(c)}">${cents(c)}</button>`).join('')}</div>
     <div class="tray"><span>In your hand:</span>${sim.tray.length?sim.tray.map((c,i)=>`<button class="coin sm ${c>=500?'note':c>=100?'bi':c>=10?'gold':'cu'}" data-rm="${i}" ${sim.paid?'disabled':''} aria-label="Remove ${cents(c)}">${cents(c)}</button>`).join(''):'<i>nothing yet</i>'}<b>${cents(sum)||'0 c'}</b></div>
     ${sim.paid?`<p class="fb ok">${sum===P.c?'Exact amount. Perfect.':`You get ${cents(sum-P.c)} back in change (la monnaie). That's fine too.`}</p><button class="chunk" data-cnext>${sim.round+1<PRICES.length?'Next purchase':'Finish'} →</button>`:`<button class="chunk" data-pay ${sum<P.c&&(sim.rev||sum>0)?'':''}>Pay</button>${sim.fb?`<p class="fb no">${sim.fb}</p>`:''}`}`}
@@ -1034,25 +1209,28 @@ function simBody(){const m=MIS.find(x=>x.id===sim.id);
     <div><p class="safety"><b>Reading practice only.</b> Always follow your own leaflet, a pharmacist or a doctor.</p><p class="q">Tap the times you could take another tablet today. 8:00 is already taken.</p><div class="hours">${DOSE.hours.map(h=>`<button data-hour="${h}" aria-pressed="${sim.picks.includes(h)}" ${h===DOSE.first?'disabled':''}>${h}:00</button>`).join('')}</div>
     <button class="chunk" data-dcheck>Check my plan</button>${ok?`<p class="fb ${ok.ok?'ok':'no'}">${ok.t}</p>${ok.ok?'<button class="chunk" data-dfinish>Finish →</button>':''}`:''}</div></div>`}
   if(m.type==='card'){const c=st.card,tg=(k,i,l)=>`<button class="pill2" data-ctog="${k}" data-i="${i}" aria-pressed="${c[k].includes(i)}">${l}</button>`;
-    return `<div class="simgrid"><div><p class="q">Allergies</p><div class="row">${CARD.allergy.map((a,i)=>tg('a',i,a[1])).join('')}</div><p class="q">Food and drink</p><div class="row">${CARD.diet.map((a,i)=>tg('d',i,a[1])).join('')}</div><p class="q">Health conditions</p><div class="row">${CARD.cond.map((a,i)=>tg('c',i,a[1])).join('')}</div>
-    <label class="fld">Medicines I take (generic names)<input data-cf="meds" value="${esc(c.meds)}" placeholder="e.g. salbutamol inhaler"></label><label class="fld">Emergency contact (name and phone)<input data-cf="contact" value="${esc(c.contact)}" placeholder="e.g. program leader"></label></div>
+    return `<div class="simgrid"><div><p class="q">Allergies</p><div class="row">${CARD.allergy.map((a,i)=>tg('a',i,a[1])).join('')}</div>${c.a.length?`<p class="q">How serious is it?</p><div class="row">${CARD.sev.map((a,i)=>tg('s',i,a[1])).join('')}</div>`:''}<p class="q">Food and drink</p><div class="row">${CARD.diet.map((a,i)=>tg('d',i,a[1])).join('')}</div><p class="q">Health conditions</p><div class="row">${CARD.cond.map((a,i)=>tg('c',i,a[1])).join('')}</div><p class="q">Help me communicate</p><div class="row">${CARD.help.map((a,i)=>tg('h',i,a[1])).join('')}</div>
+    <label class="fld">Medicines I take (generic names)<input data-cf="meds" value="${esc(c.meds)}" placeholder="e.g. salbutamol inhaler"></label><label class="fld">Blood type, if you know it<input data-cf="blood" value="${esc(c.blood||'')}" placeholder="e.g. O+" maxlength="6"></label><label class="fld">Travel health insurance (company, policy number, phone)<input data-cf="ins" value="${esc(c.ins||'')}" placeholder="e.g. as on your insurance card"></label><label class="fld">Emergency contact (name and phone)<input data-cf="contact" value="${esc(c.contact)}" placeholder="e.g. program leader"></label></div>
     <div><div class="hcard"><p class="rt">Ma fiche santé</p><pre id="cardpre">${esc(cardText())}</pre></div><div class="row" style="margin-top:12px"><button class="chunk" data-ccopy>Copy my card</button></div><p class="voice" id="cardmsg"></p></div></div>`}
   if(m.type==='fast'){const F=FAST[sim.r];return `<p class="ey">Question ${sim.r+1} of ${FAST.length}</p><div class="dots">${FAST.map((_,k)=>`<span class="${k<sim.r?'past':k===sim.r?'now':''}"></span>`).join('')}</div>
-    <div class="npc"><p class="who">At the till</p><div class="row"><button class="btn" data-fplay>Play (normal speed)</button></div>${sim.phase==='meaning'&&sim.shown?`<p class="fr" lang="fr">« ${F.fr} »</p>`:''}</div>
+    <div class="simart">${MA.get('fast')}</div><div class="npc"><p class="who">At the till</p><div class="row"><button class="btn" data-fplay>Play (normal speed)</button></div>${sim.phase==='meaning'&&sim.shown?`<p class="fr" lang="fr">« ${F.fr} »</p>`:''}</div>
     ${sim.phase==='listen'?`<p class="q">Did you catch it?</p><div class="opts">${[['got','I think I got it'],['pardon','« Pardon ? »'],['lent','« Plus lentement, s\'il vous plaît. »'],['ecrire','« Vous pouvez l\'écrire ? »']].map(([k,l])=>`<button data-fb="${k}">${l}</button>`).join('')}</div>`:
     `${sim.planMsg?`<p class="fb ok">${sim.planMsg}</p>`:''}<p class="q">What did they ask?</p><div class="opts">${perm(F.o.length,sim.id+sim.r).map(k=>`<button data-sopt="${k}" ${sim.fb&&sim.fb.ok?'disabled':''} class="${sim.fb&&sim.fb.k===k?(sim.fb.ok?'ok':'no'):''}">${F.o[k][0]}</button>`).join('')}</div>${sim.fb?`<p class="fb ${sim.fb.ok?'ok':'no'}">${sim.fb.t}</p>`:''}${sim.fb&&sim.fb.ok?`<button class="chunk" data-snext>${sim.r+1<FAST.length?'Next':'Finish'} →</button>`:''}`}`}
 }
-function cardText(){const c=st.card||{a:[],d:[],c:[],meds:'',contact:''},L=[];
+function cardText(){const c=Object.assign({a:[],s:[],d:[],c:[],h:[],meds:'',contact:'',blood:'',ins:''},st.card||{}),L=[];
   if(c.a.length)L.push(`Je suis allergique à : ${c.a.map(i=>CARD.allergy[i][0]).join(', ')}.\n  (I'm allergic to: ${c.a.map(i=>CARD.allergy[i][1]).join(', ')}.)`);
-  c.d.forEach(i=>L.push(`${CARD.diet[i][0]}\n  (${CARD.diet[i][1]})`));c.c.forEach(i=>L.push(`${CARD.cond[i][0]}\n  (${CARD.cond[i][1]})`));
+  if(c.a.length)c.s.forEach(i=>L.push(`${CARD.sev[i][0]}\n  (${CARD.sev[i][1]})`));
+  c.d.forEach(i=>L.push(`${CARD.diet[i][0]}\n  (${CARD.diet[i][1]})`));c.c.forEach(i=>L.push(`${CARD.cond[i][0]}\n  (${CARD.cond[i][1]})`));c.h.forEach(i=>L.push(`${CARD.help[i][0]}\n  (${CARD.help[i][1]})`));
   if(c.meds.trim())L.push(`Je prends ces médicaments : ${c.meds.trim()}\n  (I take these medicines.)`);
+  if((c.blood||'').trim())L.push(`Groupe sanguin : ${c.blood.trim()}\n  (Blood type.)`);
+  if((c.ins||'').trim())L.push(`Mon assurance santé : ${c.ins.trim()}\n  (My health insurance.)`);
   if(c.contact.trim())L.push(`En cas d'urgence, appelez : ${c.contact.trim()}\n  (In an emergency, call this person.)`);
   return L.length?L.join('\n\n')+'\n\nUrgences : 112 · SAMU : 15':'Choose what applies to you, and your card appears here.'}
 function missions(){
   const w=document.querySelector('#missions .wrap');
   if(sim){const m=MIS.find(x=>x.id===sim.id);w.innerHTML=`<button class="back" data-simexit>← All missions</button><div class="simhead">${tagsFor([m.g])}<span class="when">${m.place} · about ${m.min} min</span></div><h2 style="font-size:clamp(30px,4vw,42px)">${m.t}</h2><p class="lead" style="margin-bottom:14px">${m.intro}</p><section class="simbox" id="simbox" aria-live="polite">${simBody()}</section><p class="voice" id="voice"></p>`;return}
   const gs=chosen().map(g=>g.id),mineM=MIS.filter(m=>gs.includes(m.g)),rest=MIS.filter(m=>!gs.includes(m.g));
-  const card=m=>{const x=st.mis[m.id]||{};return `<article class="mcard${x.done?' done':''}"><div class="row">${tagsFor([m.g])}</div><h3>${m.t}</h3><p class="when">${m.place} · about ${m.min} min</p><p>${m.intro}</p><div class="sk">${m.skills.map(s=>`<span>${s}</span>`).join('')}</div><div class="row" style="margin-top:auto;justify-content:space-between"><span class="${x.done?'okc':'voice'}">${x.done?`✓ Completed${m.type==='card'||m.type==='dose'?'':` · best ${x.score}/${x.max}`}${x.f?' · '+x.f:''}`:'Not started'}</span><button class="chunk" data-simstart="${m.id}">${x.done?'Play again':'Start'} →</button></div></article>`};
+  const card=m=>{const x=st.mis[m.id]||{};return `<article class="mcard${x.done?' done':''}">${MA.has('cover:'+m.id)?`<div class="art">${MA.get('cover:'+m.id)}</div>`:''}<div class="row">${tagsFor([m.g])}</div><h3>${m.t}</h3><p class="when">${m.place} · about ${m.min} min</p><p>${m.intro}</p><div class="sk">${m.skills.map(s=>`<span>${s}</span>`).join('')}</div><div class="row" style="margin-top:auto;justify-content:space-between"><span class="${x.done?'okc':'voice'}">${x.done?`✓ Completed${m.type==='card'||m.type==='dose'?'':` · best ${x.score}/${x.max}`}${x.f?' · '+x.f:''}`:'Not started'}</span><button class="chunk" data-simstart="${m.id}">${x.done?'Play again':'Start'} →</button></div></article>`};
   const done=MIS.filter(m=>(st.mis[m.id]||{}).done).length;
   w.innerHTML=`<p class="ey">Before you go</p><h2>Pre-departure missions</h2><p class="lead">Short simulations to practise real situations at home before the trip: hold a conversation, plan a route, pay with euros, read a departure board. Headphones help. ${done} of ${MIS.length} complete.</p>
   ${mineM.length?`<h3 class="sub">For your goals</h3><div class="mgrid">${mineM.map(card).join('')}</div>`:`<p class="lead">Choose your goals on the Explore page to see your missions first.</p>`}
@@ -1081,7 +1259,7 @@ function simClick(t,D){
     sim.check={ok,t:ok?`Safe plan: ${p.map(h=>h+':00').join(', ')}. ${gaps.every(g=>g>=6)?'Spacing doses 6 to 8 hours apart, as the leaflet suggests first, is ideal.':'At least 4 hours apart works if needed; 6 to 8 hours is the usual spacing.'} If pain lasts more than 5 days, see a doctor.`:probs.join(' ')};R();return 1}
   if('dfinish' in D){finishSim();R();return 1}
   if(D.ctog){const a=st.card[D.ctog],i=+D.i;st.card[D.ctog]=a.includes(i)?a.filter(x=>x!==i):[...a,i];save();R();return 1}
-  if('ccopy' in D){const txt=cardText(),msg=$('cardmsg');if(!(st.card.a.length||st.card.d.length||st.card.c.length||st.card.meds.trim())){msg.textContent='Choose at least one item first.';return 1}
+  if('ccopy' in D){const txt=cardText(),msg=$('cardmsg');if(!(st.card.a.length||st.card.d.length||st.card.c.length||(st.card.h||[]).length||st.card.meds.trim())){msg.textContent='Choose at least one item first.';return 1}
     sim.score=1;const done=()=>{finishSim();R()};try{navigator.clipboard.writeText(txt).then(done,()=>{msg.textContent='Copying is blocked here: select the card text and copy it by hand.';done()})}catch(e){done()}return 1}
   if('fplay' in D){speak(FAST[sim.r].fr,1.1);return 1}
   if(D.fb){const F=FAST[sim.r];if(D.fb==='got'){sim.phase='meaning';sim.shown=false;sim.planMsg=''}else{sim.plan++;sim.phase='meaning';sim.shown=true;const say={pardon:'« Pardon ? »',lent:'« Plus lentement, s\'il vous plaît »',ecrire:'« Vous pouvez l\'écrire ? »'}[D.fb];sim.planMsg=`You said ${say}. ${D.fb==='ecrire'?'They write it down for you:':'They repeat it slowly, and you can read it too:'}`;if(D.fb!=='ecrire')speak(F.fr,0.6)}R();return 1}
@@ -1131,7 +1309,7 @@ function tkClick(t,D){
 
 function book(){
   const mineL=st.book.map(k=>[k,phrase(k)]).filter(x=>x[1]);
-  document.querySelector('#phrasebook .wrap').innerHTML=`<p class="ey">My phrasebook</p><h2>Phrases for every day</h2><p class="lead">Browse everyday phrases, save the ones you'll use, add your own, then copy your list to your phone for the trip.</p>
+  document.querySelector('#phrasebook .wrap').innerHTML=`<p class="ey">My phrasebook</p><h2>Phrases for every day</h2><p class="lead">Browse everyday phrases, save the ones you'll use, add your own, then copy your list to your phone for the trip.</p><p class="vrow">${VOX.picker('vpick-book')} <span class="voice">Try another voice if one sounds robotic. Voices named Natural, Enhanced, Premium or Google usually sound best.</span></p>
   <section class="mybook"><div class="shead"><h3>Saved for my trip</h3>${mineL.length?'<button class="chunk" data-copy>Copy my phrasebook</button>':''}</div><p class="voice" id="copied" style="color:#1d1a1f"></p>
   ${mineL.length?`<ul class="minis">${mineL.map(([k,p])=>mini(k,p,1)).join('')}</ul>`:'<p>Nothing saved yet. Tap ☆ Save on any phrase, here or in the scenes.</p>'}</section>
   <div class="cats" role="group" aria-label="Categories">${CATS.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===cat}">${c}</button>`).join('')}</div>
@@ -1149,20 +1327,8 @@ function route(){
 }
 function go(v){if(location.hash.slice(1)===v)route();else location.hash=v;scrollTo({top:0})}
 function speak(t,rate){
-  const v=$('voice');
-  try{
-    const s=speechSynthesis;s.cancel();
-    const vs=s.getVoices().filter(x=>(x.lang||'').toLowerCase().startsWith('fr'));
-    const fr=vs.find(x=>x.localService&&/fr-FR/i.test(x.lang))||vs.find(x=>x.localService)||vs[0];
-    if(!fr&&v)v.textContent='If you hear nothing, this device has no French voice installed.';
-    const say=(txt,r)=>{const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=r;if(fr)u.voice=fr;s.speak(u)};
-    const clean=t.replace(/…/g,' ').replace(/[«»]/g,'').trim();
-    if(rate<1){
-      // Slowly: say it word by word with natural pauses, then once more at a gentle pace.
-      clean.split(/\s+/).filter(Boolean).forEach(w=>say(w,0.8));
-      setTimeout(()=>say(clean,0.7),0);
-    }else say(clean,1);
-  }catch(e){if(v)v.textContent='Audio isn\'t available on this device.'}
+  const v=$('voice');if(v)v.textContent='';
+  VOX.speak(t,rate,why=>{if(v)v.textContent=why==='none'?'If you hear nothing, this device has no French voice installed.':'Audio isn\'t available on this device.'});
 }
 
 document.addEventListener('click',e=>{
@@ -1227,5 +1393,13 @@ route();
 <script>
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}}catch(e){}
 </script>
+<script>
+/* Inside Canvas (or any frame): offer the full-size page in its own tab */
+(()=>{let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+if(!framed)return;const b=document.createElement('div');b.className='inframe';
+b.innerHTML='<span>For the best experience, and to save the guide to your phone, open it in its own tab.</span><a href="'+location.href.split('#')[0]+'" target="_blank" rel="noopener">Open in a new tab ↗</a><button type="button" aria-label="Hide this message">✕</button>';
+b.querySelector('button').onclick=()=>b.remove();document.body.prepend(b)})();
+</script>
+<style>.inframe{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;background:var(--yellow);color:#1d1a1f;padding:8px 14px;font-size:15px}.inframe a{font-weight:700;color:#1d1a1f}.inframe button{border:0;background:none;font-size:18px;min-width:40px;min-height:40px;cursor:pointer;color:#1d1a1f}</style>
 </body>
 </html>
